@@ -1,0 +1,19 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+group = 'br.edu.qa'
+version = '0.0.1'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+dependencyManagement {
+    imports { mavenBom 'org.springframework.ai:spring-ai-bom:1.0.0' }
+}
+dependencies {
+    // SEM spring-boot-starter-web: o worker nao sobe Tomcat
+    implementation 'org.springframework.boot:spring-boot-starter-amqp'
+    implementation 'org.springframework.ai:spring-ai-starter-model-ollama'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+tasks.named('test') { useJUnitPlatform() }

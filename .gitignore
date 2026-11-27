@@ -1,0 +1,14 @@
+# Java / Gradle
+.gradle/
+build/
+out/
+.idea/
+*.iml
+# Node
+node_modules/
+dist/
+# Segredos
+.env
+# SO
+.DS_Store
+Thumbs.db
